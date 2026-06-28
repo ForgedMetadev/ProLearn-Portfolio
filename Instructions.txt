@@ -1,0 +1,86 @@
+# ProLearn Edu Portfolio - Project Instructions
+
+## 1. Project Overview
+This is a modern web application built with **Next.js (App Router)** for ProLearn Edu. It uses **React 19**, **Tailwind CSS v4** for styling, and **TypeScript** for type safety.
+
+## 2. Instructions to Run the Project
+To get started with the project locally:
+
+1. **Install Dependencies:**
+   Open a terminal in the project root folder and run:
+   ```bash
+   npm install
+   # or yarn install / pnpm install / bun install
+   ```
+
+2. **Run the Development Server:**
+   ```bash
+   npm run dev
+   # or yarn dev / pnpm dev
+   ```
+   Once running, open [http://localhost:3000](http://localhost:3000) in your browser. The page will auto-update as you edit files.
+
+3. **Build for Production:**
+   ```bash
+   npm run build
+   ```
+
+4. **Start Production Server (after building):**
+   ```bash
+   npm run start
+   ```
+
+## 3. How to Edit or Modify Content
+
+### Updating Text and Content (Without Coding)
+The vast majority of the website's text, images, metrics, programs, and features are stored in a single JSON file. If you want to change wording, add a new solution, or update contact info, you can edit this file directly:
+- **File path:** `data/content.json`
+- **What it contains:** Brand details (name, email, phone, logo), Navigation links, Home page content, About page details, Solutions, Industries, Programs, Testimonials, etc.
+
+### Editing Pages (Code Changes)
+If you need to change the layout, styling, or add new components, you will edit the React components located in the `src/` directory.
+
+## 4. Directory Structure & Page Mapping
+
+Here is a breakdown of which files contain which sections/pages:
+
+- **`data/content.json`**: The central data store for all website text and configuration.
+- **`src/app/page.tsx`**: The **Home** page.
+- **`src/app/layout.tsx`**: The global layout wrapping all pages (usually contains Header, Footer, Navigation).
+- **`src/app/globals.css`**: Global CSS styles and Tailwind imports.
+- **`src/app/about/page.tsx`**: The **About Us** page.
+- **`src/app/contact/page.tsx`**: The **Contact Us** page.
+- **`src/app/industries/page.tsx`**: The **Industries** page.
+- **`src/app/programs/page.tsx`**: The **Programs** page.
+- **`src/app/resources/page.tsx`**: The **Resources** page.
+- **`src/app/solutions/page.tsx`**: The **Solutions** page.
+- **`src/app/admin/page.tsx`**: The **Admin Dashboard** page.
+- **`src/app/components.tsx`**: Contains shared UI components used across different pages.
+- **`src/app/site-data.ts`**: Utility or types related to handling site data (likely parses/exports data from `content.json`).
+
+## 5. API & Authentication Details
+The project includes API routes and an Admin interface protected by basic authentication.
+
+**Protected Routes:**
+- `/admin` (The admin UI)
+- `/api/content` (API route to manage/fetch content)
+- `/api/upload` (API route to handle file uploads)
+
+**Authentication (Proxy/Middleware):**
+- Authentication logic is handled by Next.js Middleware in `src/proxy.ts`.
+- **Default Password:** `prolearn-admin` (You can override this by setting the `ADMIN_PASSWORD` environment variable in a `.env` file).
+- The username is hardcoded as `admin`.
+
+## 6. Packages and Dependencies Used
+
+**Core Dependencies (from package.json):**
+- `next` (v16.2.9): The React framework used for server-side rendering, routing, and APIs.
+- `react` (v19.2.4): UI library for building components.
+- `react-dom` (v19.2.4): Web entry point for React.
+- `lucide-react` (^1.21.0): An icon library used for SVG icons throughout the site.
+
+**Development Dependencies:**
+- `tailwindcss` (^4) & `@tailwindcss/postcss` (^4): Utility-first CSS framework for styling components.
+- `typescript` (^5): Adds static typing to JavaScript.
+- `eslint` (^9) & `eslint-config-next` (v16.2.9): Linter for identifying and reporting on patterns in JavaScript/TypeScript code.
+- `@types/node`, `@types/react`, `@types/react-dom`: TypeScript definitions for Node and React.
